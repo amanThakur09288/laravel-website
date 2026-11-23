@@ -1,16 +1,21 @@
 // import { useEffect, useRef, useState } from "react";
-// import { Link } from "react-router-dom";
+// import { Link, useNavigate } from "react-router-dom";
+// import { useDispatch, useSelector } from "react-redux";
 
+// import { logoutStudent } from "../../api/studentAuthApi";
+// import { clearStudent } from "../../redux/slices/studentAuthSlice";
 // import { getServices } from "../../api/serviceApi";
 // import { mergeServices } from "../../utils/serviceRoutes";
+
 // const Header = () => {
+//   const student = useSelector((state) => state.studentAuth.user);
+//   const dispatch = useDispatch();
+//   const navigate = useNavigate();
+
 //   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-
 //   const [desktopServicesOpen, setDesktopServicesOpen] = useState(false);
-
 //   const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
 
-//   // Services created in the admin panel
 //   const [services, setServices] = useState([]);
 //   const [servicesLoading, setServicesLoading] = useState(true);
 //   const [servicesError, setServicesError] = useState("");
@@ -25,7 +30,6 @@
 //         setServicesError("");
 
 //         const response = await getServices();
-
 //         const serviceData = Array.isArray(response.data) ? response.data : [];
 
 //         setServices(serviceData);
@@ -67,7 +71,6 @@
 //       }
 //     };
 
-//     // "pointerdown" works for mouse AND touch (phones and tablets)
 //     document.addEventListener("pointerdown", handleClickOutside);
 //     document.addEventListener("keydown", handleEscape);
 
@@ -84,27 +87,36 @@
 //   };
 
 //   const toggleMobileMenu = () => {
-//     setMobileMenuOpen((prev) => !prev);
-
+//     setMobileMenuOpen((previous) => !previous);
 //     setDesktopServicesOpen(false);
 //     setMobileServicesOpen(false);
 //   };
 
 //   const toggleDesktopServices = () => {
-//     setDesktopServicesOpen((prev) => !prev);
+//     setDesktopServicesOpen((previous) => !previous);
 //   };
 
 //   const toggleMobileServices = () => {
-//     setMobileServicesOpen((prev) => !prev);
+//     setMobileServicesOpen((previous) => !previous);
 //   };
 
-//   // Static services + admin services
+//   const handleStudentLogout = async () => {
+//     try {
+//       await logoutStudent();
+//     } catch (error) {
+//       console.error("Student logout request failed:", error);
+//     } finally {
+//       dispatch(clearStudent());
+//       closeMenus();
+//       navigate("/", { replace: true });
+//     }
+//   };
+
 //   const allServices = mergeServices(services);
 
 //   const renderServices = (isMobile = false) => {
 //     const padding = isMobile ? "px-4 py-3" : "px-5 py-3";
 
-//     // Nothing to show: say why
 //     if (allServices.length === 0) {
 //       const message = servicesLoading
 //         ? "Loading services..."
@@ -135,10 +147,49 @@
 //     ));
 //   };
 
+//   const StudentAccountLinks = ({ mobile = false }) => {
+//     if (student) {
+//       return (
+//         <>
+//           <Link
+//             to="/student/dashboard"
+//             onClick={closeMenus}
+//             className={
+//               mobile
+//                 ? "text-sm font-semibold text-white"
+//                 : "text-sm font-semibold text-white hover:underline"
+//             }
+//           >
+//             My Account
+//           </Link>
+
+//           <button
+//             type="button"
+//             onClick={handleStudentLogout}
+//             className="rounded border border-white/50 px-3 py-2 text-xs font-semibold uppercase text-white hover:bg-[#505B95]"
+//           >
+//             Logout
+//           </button>
+//         </>
+//       );
+//     }
+
+//     return (
+//       <Link
+//         to="/student/login"
+//         onClick={closeMenus}
+//         className="rounded border border-white/60 px-3 py-2 text-xs font-semibold uppercase text-white hover:bg-[#505B95]"
+//       >
+//         Student Login
+//       </Link>
+//     );
+//   };
+
 //   return (
 //     <header className="w-full">
 //       <nav className="relative z-50 bg-[#727CB6]">
 //         <div className="mx-auto flex max-w-[1170px] items-center justify-between px-4">
+//           {/* LOGO */}
 //           <Link to="/" onClick={closeMenus} className="block py-3">
 //             <img
 //               src="/images/newntlogo.png"
@@ -146,6 +197,8 @@
 //               className="h-auto max-h-[55px] w-auto"
 //             />
 //           </Link>
+
+//           {/* MOBILE MENU BUTTON */}
 //           <button
 //             type="button"
 //             onClick={toggleMobileMenu}
@@ -154,16 +207,14 @@
 //             aria-expanded={mobileMenuOpen}
 //             aria-controls="mobile-navigation"
 //           >
-//             <span className="block h-0.5 w-6 bg-white"></span>
-
-//             <span className="my-1.5 block h-0.5 w-6 bg-white"></span>
-
-//             <span className="block h-0.5 w-6 bg-white"></span>
+//             <span className="block h-0.5 w-6 bg-white" />
+//             <span className="my-1.5 block h-0.5 w-6 bg-white" />
+//             <span className="block h-0.5 w-6 bg-white" />
 //           </button>
 
+//           {/* DESKTOP NAVIGATION */}
 //           <div className="hidden md:block">
 //             <ul className="flex items-center">
-//               {/* HOME */}
 //               <li>
 //                 <Link
 //                   to="/"
@@ -174,7 +225,7 @@
 //                 </Link>
 //               </li>
 
-//               <li>
+//               {/* <li>
 //                 <Link
 //                   to="/quizzes"
 //                   onClick={closeMenus}
@@ -182,7 +233,7 @@
 //                 >
 //                   Quizzes
 //                 </Link>
-//               </li>
+//               </li> */}
 
 //               <li>
 //                 <Link
@@ -204,6 +255,7 @@
 //                 </Link>
 //               </li>
 
+//               {/* SERVICES DROPDOWN */}
 //               <li ref={desktopServicesRef} className="relative">
 //                 <button
 //                   type="button"
@@ -234,7 +286,6 @@
 //                   </svg>
 //                 </button>
 
-//                 {/* DESKTOP  DROPDOWN */}
 //                 {desktopServicesOpen && (
 //                   <div className="absolute left-0 top-full z-[100] max-h-[70vh] min-w-[230px] overflow-y-auto bg-[#727CB6] shadow-xl">
 //                     {renderServices(false)}
@@ -242,7 +293,6 @@
 //                 )}
 //               </li>
 
-//               {/* CONTACT */}
 //               <li>
 //                 <Link
 //                   to="/contact"
@@ -252,21 +302,22 @@
 //                   Contact
 //                 </Link>
 //               </li>
+
+//               {/* STUDENT ACCOUNT */}
+//               <li className="flex items-center gap-2 px-3">
+//                 <StudentAccountLinks />
+//               </li>
 //             </ul>
 //           </div>
 //         </div>
 
-//         {/* =========================================================
-//                     MOBILE NAVIGATION
-//                 ========================================================== */}
-
+//         {/* MOBILE NAVIGATION */}
 //         {mobileMenuOpen && (
 //           <div
 //             id="mobile-navigation"
 //             className="border-t border-white/20 bg-[#727CB6] md:hidden"
 //           >
 //             <div className="px-4 pb-4">
-//               {/* HOME */}
 //               <Link
 //                 to="/"
 //                 onClick={closeMenus}
@@ -274,15 +325,15 @@
 //               >
 //                 Home
 //               </Link>
-//               <Link
+
+//               {/* <Link
 //                 to="/quizzes"
 //                 onClick={closeMenus}
 //                 className="block border-b border-white/10 py-3 text-sm font-semibold uppercase text-white"
 //               >
 //                 Quizzes
-//               </Link>
+//               </Link> */}
 
-//               {/* COURSES */}
 //               <Link
 //                 to="/courses"
 //                 onClick={closeMenus}
@@ -291,7 +342,6 @@
 //                 Courses
 //               </Link>
 
-//               {/* UPCOMING BATCHES */}
 //               <Link
 //                 to="/upcoming-batches"
 //                 onClick={closeMenus}
@@ -313,7 +363,6 @@
 //                 >
 //                   <span>Services</span>
 
-//                   {/* Dropdown Arrow */}
 //                   <svg
 //                     className={`h-3 w-3 transition-transform ${
 //                       mobileServicesOpen ? "rotate-180" : ""
@@ -340,7 +389,6 @@
 //                 )}
 //               </div>
 
-//               {/* CONTACT */}
 //               <Link
 //                 to="/contact"
 //                 onClick={closeMenus}
@@ -348,6 +396,11 @@
 //               >
 //                 Contact
 //               </Link>
+
+//               {/* MOBILE STUDENT ACCOUNT */}
+//               <div className="mt-3 flex items-center gap-3">
+//                 <StudentAccountLinks mobile />
+//               </div>
 //             </div>
 //           </div>
 //         )}
@@ -546,7 +599,8 @@ const Header = () => {
   };
 
   return (
-    <header className="w-full">
+    // STICKY: header stays at the top while the page content scrolls under it
+    <header className="sticky top-0 z-50 w-full shadow-md">
       <nav className="relative z-50 bg-[#727CB6]">
         <div className="mx-auto flex max-w-[1170px] items-center justify-between px-4">
           {/* LOGO */}
@@ -587,25 +641,15 @@ const Header = () => {
 
               {/* <li>
                 <Link
-                  to="/quizzes"
-                  onClick={closeMenus}
-                  className="block px-5 py-6 text-sm font-semibold uppercase text-white transition hover:bg-[#505B95]"
-                >
-                  Quizzes
-                </Link>
-              </li> */}
-
-              <li>
-                <Link
                   to="/courses"
                   onClick={closeMenus}
                   className="block px-5 py-6 text-sm font-semibold uppercase text-white transition hover:bg-[#505B95]"
                 >
                   Courses
                 </Link>
-              </li>
+              </li> */}
 
-              <li>
+              {/* <li>
                 <Link
                   to="/upcoming-batches"
                   onClick={closeMenus}
@@ -613,7 +657,7 @@ const Header = () => {
                 >
                   Upcoming Batches
                 </Link>
-              </li>
+              </li> */}
 
               {/* SERVICES DROPDOWN */}
               <li ref={desktopServicesRef} className="relative">
@@ -671,11 +715,11 @@ const Header = () => {
           </div>
         </div>
 
-        {/* MOBILE NAVIGATION */}
+        {/* MOBILE NAVIGATION (scrolls inside itself if the screen is short) */}
         {mobileMenuOpen && (
           <div
             id="mobile-navigation"
-            className="border-t border-white/20 bg-[#727CB6] md:hidden"
+            className="max-h-[calc(100vh-76px)] overflow-y-auto border-t border-white/20 bg-[#727CB6] md:hidden"
           >
             <div className="px-4 pb-4">
               <Link
@@ -687,28 +731,20 @@ const Header = () => {
               </Link>
 
               {/* <Link
-                to="/quizzes"
-                onClick={closeMenus}
-                className="block border-b border-white/10 py-3 text-sm font-semibold uppercase text-white"
-              >
-                Quizzes
-              </Link> */}
-
-              <Link
                 to="/courses"
                 onClick={closeMenus}
                 className="block border-b border-white/10 py-3 text-sm font-semibold uppercase text-white"
               >
                 Courses
-              </Link>
+              </Link> */}
 
-              <Link
+              {/* <Link
                 to="/upcoming-batches"
                 onClick={closeMenus}
                 className="block border-b border-white/10 py-3 text-sm font-semibold uppercase text-white"
               >
                 Upcoming Batches
-              </Link>
+              </Link> */}
 
               {/* MOBILE SERVICES */}
               <div ref={mobileServicesRef}>

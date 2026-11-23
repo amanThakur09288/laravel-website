@@ -62,7 +62,6 @@ export default function QuizDetails() {
 
       // First check whether a student session exists.
       const student = await getCurrentStudent();
-
       // Reject accounts that are not active students.
       if (!student || student.role !== "user" || student.is_active !== true) {
         toast.error(
@@ -93,7 +92,14 @@ export default function QuizDetails() {
     } catch (error) {
       const status = error.response?.status;
 
-      if (status === 401 || status === 419) {
+      if (status === 401 || status === 419 || status === 403) {
+        toast.error(
+          "You do not have permission to perform this action. Please Log in.",
+          {
+            duration: 4000,
+          },
+        );
+
         navigate("/student/login", {
           replace: false,
           state: {
@@ -103,12 +109,9 @@ export default function QuizDetails() {
 
         return;
       }
-
-      console.error("Failed to start quiz:", error);
-
       toast.error(
-        error.response?.data?.message ||
-          error.message ||
+        error?.response?.data?.message ||
+          error?.message ||
           "Unable to start quiz.",
       );
     } finally {

@@ -157,10 +157,10 @@ export default function QuizResult() {
           {/* Actions */}
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:justify-center">
             <Link
-              to="/quizzes"
+              to="/courses"
               className="rounded-lg bg-[#727CB6] px-7 py-3 text-center text-sm font-semibold uppercase text-white transition hover:bg-[#505B95]"
             >
-              Back to Quizzes
+              Back to Courses
             </Link>
 
             <Link
