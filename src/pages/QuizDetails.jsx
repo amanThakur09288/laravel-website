@@ -23,8 +23,7 @@ export default function QuizDetails() {
       const response = await getQuiz(id);
       setQuiz(response?.data || null);
     } catch (error) {
-      console.error("Failed to load quiz:", error);
-      toast.error(error.response?.data?.message || "Unable to load quiz.");
+      // toast.error(error.response?.data?.message || "Unable to load quiz.");
     } finally {
       setLoading(false);
     }

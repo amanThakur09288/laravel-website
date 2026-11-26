@@ -419,7 +419,9 @@ import { logoutStudent } from "../../api/studentAuthApi";
 import { clearStudent } from "../../redux/slices/studentAuthSlice";
 import { getServices } from "../../api/serviceApi";
 import { mergeServices } from "../../utils/serviceRoutes";
-
+const companyUrl =
+  import.meta.env.VITE_COMPANY_LEARNING_WEBSITE_URL ||
+  "https://learningacademy.networx256.com/";
 const Header = () => {
   const student = useSelector((state) => state.studentAuth.user);
   const dispatch = useDispatch();
@@ -449,9 +451,9 @@ const Header = () => {
       } catch (error) {
         console.error("Failed to fetch services:", error);
 
-        setServicesError(
-          error.response?.data?.message || "Unable to load services.",
-        );
+        // setServicesError(
+        //   error.response?.data?.message || "Unable to load services.",
+        // );
       } finally {
         setServicesLoading(false);
       }
@@ -699,6 +701,16 @@ const Header = () => {
 
               <li>
                 <Link
+                  to={companyUrl}
+                  onClick={closeMenus}
+                  className="block px-5 py-6 text-sm font-semibold uppercase text-white transition hover:bg-[#505B95]"
+                >
+                  Learning Academy
+                </Link>
+              </li>
+
+              <li>
+                <Link
                   to="/contact"
                   onClick={closeMenus}
                   className="block px-5 py-6 text-sm font-semibold uppercase text-white transition hover:bg-[#505B95]"
@@ -708,9 +720,9 @@ const Header = () => {
               </li>
 
               {/* STUDENT ACCOUNT */}
-              <li className="flex items-center gap-2 px-3">
+              {/* <li className="flex items-center gap-2 px-3">
                 <StudentAccountLinks />
-              </li>
+              </li> */}
             </ul>
           </div>
         </div>
@@ -786,6 +798,14 @@ const Header = () => {
               </div>
 
               <Link
+                to={companyUrl}
+                onClick={closeMenus}
+                className="block px-5 py-6 text-sm font-semibold uppercase text-white transition hover:bg-[#505B95]"
+              >
+                Learning Academy
+              </Link>
+
+              <Link
                 to="/contact"
                 onClick={closeMenus}
                 className="block py-3 text-sm font-semibold uppercase text-white"
@@ -794,9 +814,9 @@ const Header = () => {
               </Link>
 
               {/* MOBILE STUDENT ACCOUNT */}
-              <div className="mt-3 flex items-center gap-3">
+              {/* <div className="mt-3 flex items-center gap-3">
                 <StudentAccountLinks mobile />
-              </div>
+              </div> */}
             </div>
           </div>
         )}

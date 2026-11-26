@@ -185,9 +185,9 @@ const BatchDetails = () => {
       } catch (error) {
         console.error("Failed to fetch batch:", error);
         setBatch(null);
-        toast.error(
-          error?.response?.data?.message || "Unable to load batch details.",
-        );
+        // toast.error(
+        //   error?.response?.data?.message || "Unable to load batch details.",
+        // );
       } finally {
         setLoading(false);
       }

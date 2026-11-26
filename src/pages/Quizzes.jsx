@@ -110,7 +110,7 @@ export default function Quizzes() {
 
       setError(message);
 
-      toast.error(message);
+      // toast.error(message);
     } finally {
       setLoading(false);
     }

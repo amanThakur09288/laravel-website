@@ -263,9 +263,10 @@ export default function ServiceDetails() {
         console.error("Failed to fetch service:", err);
         if (err.response?.status === 404) {
           setError("Service not found.");
-        } else {
-          setError(err.response?.data?.message || "Unable to load service.");
-        }
+        } 
+        // else {
+        //   setError(err.response?.data?.message || "Unable to load service.");
+        // }
       } finally {
         setLoading(false);
       }

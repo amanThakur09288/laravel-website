@@ -65,7 +65,7 @@ export default function QuizAttempt() {
         err.response?.data?.message || "Unable to load quiz attempt.";
 
       setError(message);
-      toast.error(message);
+      // toast.error(message);
     } finally {
       setLoading(false);
     }

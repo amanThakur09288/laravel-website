@@ -23,10 +23,9 @@ export default function QuizResult() {
       setResult(response.data);
     } catch (error) {
       console.error("Quiz result error:", error);
-
-      toast.error(
-        error.response?.data?.message || "Unable to load quiz result.",
-      );
+      // toast.error(
+      //   error.response?.data?.message || "Unable to load quiz result.",
+      // );
     } finally {
       setLoading(false);
     }

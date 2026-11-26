@@ -25,10 +25,10 @@ const UpcomingBatches = () => {
       } catch (error) {
         console.error("Failed to fetch batches:", error);
 
-        toast.error(
-          error.response?.data?.message ||
-            "Unable to load upcoming batches. Please try again later.",
-        );
+        // toast.error(
+        //   error.response?.data?.message ||
+        //     "Unable to load upcoming batches. Please try again later.",
+        // );
       } finally {
         setLoading(false);
       }

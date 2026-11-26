@@ -21,7 +21,7 @@ export default function Services() {
     } catch (error) {
       console.error("Failed to fetch services:", error);
 
-      setError(error.response?.data?.message || "Unable to load services.");
+      // setError(error.response?.data?.message || "Unable to load services.");
     } finally {
       setLoading(false);
     }

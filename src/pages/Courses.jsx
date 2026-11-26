@@ -24,12 +24,10 @@ const Courses = () => {
 
         dispatch(setCourses(response.data || []));
       } catch (error) {
-        console.error("Failed to fetch courses:", error);
-
-        toast.error(
-          error.response?.data?.message ||
-            "Unable to load courses. Please try again later.",
-        );
+        // toast.error(
+        //   error.response?.data?.message ||
+        //     "Unable to load courses. Please try again later.",
+        // );
       } finally {
         setLoading(false);
       }

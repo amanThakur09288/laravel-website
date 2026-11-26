@@ -1478,9 +1478,9 @@ const CourseDetails = () => {
 
         if (!cancelled) {
           setCourse(null);
-          toast.error(
-            error?.response?.data?.message || "Unable to load course details.",
-          );
+          // toast.error(
+          //   error?.response?.data?.message || "Unable to load course details.",
+          // );
         }
       } finally {
         if (!cancelled) {
